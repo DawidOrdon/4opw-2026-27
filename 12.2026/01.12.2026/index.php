@@ -18,7 +18,7 @@
     </style>
 </head>
 <body>
-<form action="" method="post">
+<form action="" method="post" style="display: block; float: left">
     <table>
         <tr>
             <td><label for="marka">marka</label></td>
@@ -54,6 +54,20 @@
 
     </table>
 </form>
+<div style="float:left;">
+    <pre>
+    <?php
+        if(!empty($_GET['id'])){
+            $sql = "SELECT pojazdy.id as id, marka, model, cena, nazwa FROM pojazdy join kolory on pojazdy.kolor = kolory.id where pojazdy.id = ?";
+            $stmt = $db->prepare($sql);
+            $stmt->bind_param("i", $_GET['id']);
+            $stmt->execute();
+            $result = $stmt->get_result();
+            var_dump($result->fetch_all());
+        }
+    ?>
+        </pre>
+</div>
 <?php
 if(!empty($_POST['marka']) && !empty($_POST['model']) && !empty($_POST['cena']) && !empty($_POST['kolor'])) {
     $sql = "INSERT INTO samochody.pojazdy (marka, model, cena, kolor) VALUES (?, ?, ?, ?);";
@@ -62,7 +76,7 @@ if(!empty($_POST['marka']) && !empty($_POST['model']) && !empty($_POST['cena']) 
     $stmt->execute();
 }
 ?>
-<table id="dane">
+<table id="dane" style="display: block;float: left; clear: both">
     <tr>
         <th>marka</th>
         <th>model</th>
@@ -81,6 +95,7 @@ if(!empty($_POST['marka']) && !empty($_POST['model']) && !empty($_POST['cena']) 
             echo "<td>" . $row->cena . "</td>";
             echo "<td>" . $row->nazwa . "</td>";
             echo "<td><a href='./delete.php?id={$row->id}'><button>usun</button></a></td>";
+            echo "<td><a href='./index.php?id={$row->id}'><button>show</button></a></td>";
             echo "</tr>";
         }
     ?>
