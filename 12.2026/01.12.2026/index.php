@@ -70,7 +70,7 @@ if(!empty($_POST['marka']) && !empty($_POST['model']) && !empty($_POST['cena']) 
         <th>kolor</th>
     </tr>
     <?php
-        $sql="SELECT marka, model, cena, nazwa FROM pojazdy join kolory on pojazdy.kolor = kolory.id";
+        $sql="SELECT pojazdy.id as id, marka, model, cena, nazwa FROM pojazdy join kolory on pojazdy.kolor = kolory.id";
         $stmt=$db->prepare($sql);
         $stmt->execute();
         $result = $stmt->get_result();
@@ -80,7 +80,7 @@ if(!empty($_POST['marka']) && !empty($_POST['model']) && !empty($_POST['cena']) 
             echo "<td>" . $row->model . "</td>";
             echo "<td>" . $row->cena . "</td>";
             echo "<td>" . $row->nazwa . "</td>";
-            echo "<td><button>usun</button></td>";
+            echo "<td><a href='./delete.php?id={$row->id}'><button>usun</button></a></td>";
             echo "</tr>";
         }
     ?>
