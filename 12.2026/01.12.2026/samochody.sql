@@ -1,0 +1,152 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Generation Time: Dec 15, 2026 at 08:47 AM
+-- Wersja serwera: 10.4.32-MariaDB
+-- Wersja PHP: 8.2.12
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `samochody`
+--
+CREATE DATABASE IF NOT EXISTS `samochody` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_polish_ci;
+USE `samochody`;
+
+-- --------------------------------------------------------
+
+--
+-- Struktura tabeli dla tabeli `kolory`
+--
+
+CREATE TABLE IF NOT EXISTS `kolory` (
+  `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `nazwa` varchar(20) NOT NULL,
+  `doplata` decimal(10,2) UNSIGNED DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `id` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_polish_ci;
+
+--
+-- Dumping data for table `kolory`
+--
+
+INSERT INTO `kolory` (`id`, `nazwa`, `doplata`) VALUES
+(1, 'zielony', 0.00),
+(2, 'niebieski', 0.00),
+(3, 'czerwony', 0.00),
+(4, 'czarny', 0.00),
+(5, 'zielony metalik', 1000.00),
+(6, 'niebieski metalik', 1000.00),
+(7, 'czerwony metalik', 1000.00),
+(8, 'czarny metalik', 1000.00);
+
+-- --------------------------------------------------------
+
+--
+-- Struktura tabeli dla tabeli `pojazdy`
+--
+
+CREATE TABLE IF NOT EXISTS `pojazdy` (
+  `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `marka` varchar(20) CHARACTER SET utf8 COLLATE utf8_polish_ci NOT NULL,
+  `model` varchar(20) CHARACTER SET utf8 COLLATE utf8_polish_ci NOT NULL,
+  `cena` decimal(15,0) UNSIGNED NOT NULL,
+  `kolor` int(11) UNSIGNED NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `kolor` (`kolor`)
+) ENGINE=InnoDB AUTO_INCREMENT=66 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_polish_ci;
+
+--
+-- Dumping data for table `pojazdy`
+--
+
+INSERT INTO `pojazdy` (`id`, `marka`, `model`, `cena`, `kolor`) VALUES
+(2, 'BM', 'alfa', 73000, 4),
+(3, 'BM', 'alfa', 72000, 5),
+(4, 'BM', 'alfa', 70000, 4),
+(5, 'BM', 'alfa', 71000, 7),
+(6, 'BM', 'alfa', 70000, 8),
+(7, 'BM', 'beta', 87000, 3),
+(8, 'BM', 'beta', 88000, 3),
+(9, 'BM', 'beta', 87000, 2),
+(11, 'BM', 'beta', 87000, 1),
+(12, 'BM', 'beta', 88000, 6),
+(13, 'BM', 'beta', 84000, 8),
+(14, 'BM', 'beta', 84000, 8),
+(15, 'BM', 'beta', 85000, 7),
+(16, 'BM', 'beta', 80000, 5),
+(17, 'BM', 'beta', 80000, 5),
+(18, 'BM', 'beta', 80000, 5),
+(19, 'BM', 'beta', 82000, 2),
+(20, 'BM', 'beta', 82000, 1),
+(21, 'BM', 'beta', 77000, 3),
+(22, 'BM', 'beta', 78000, 3),
+(23, 'BM', 'beta', 87000, 2),
+(24, 'BM', 'beta', 86000, 1),
+(25, 'BM', 'beta', 77000, 1),
+(26, 'BM', 'beta', 88000, 6),
+(27, 'BM', 'beta', 84000, 3),
+(28, 'BM', 'beta', 94000, 8),
+(29, 'BM', 'beta', 85000, 7),
+(30, 'BM', 'beta', 80000, 5),
+(31, 'BM', 'beta', 90000, 5),
+(32, 'BM', 'beta', 80000, 5),
+(33, 'BM', 'beta', 92000, 2),
+(34, 'BM', 'beta', 82000, 1),
+(35, 'AM', 'beta', 77000, 3),
+(36, 'AM', 'beta', 78000, 3),
+(37, 'AM', 'beta', 77000, 2),
+(38, 'AM', 'beta', 76000, 1),
+(39, 'AM', 'beta', 77000, 1),
+(40, 'AM', 'beta', 78000, 6),
+(41, 'AM', 'beta', 74000, 8),
+(42, 'AM', 'beta', 74000, 8),
+(43, 'AM', 'beta', 75000, 7),
+(44, 'AM', 'beta', 70000, 5),
+(45, 'AM', 'beta', 87000, 5),
+(46, 'AM', 'beta', 77000, 5),
+(47, 'AM', 'beta', 72000, 2),
+(48, 'AM', 'beta', 82000, 1),
+(49, 'AM', 'meta', 97000, 5),
+(50, 'AM', 'meta', 98000, 3),
+(51, 'AM', 'meta', 97000, 2),
+(52, 'AM', 'meta', 86000, 1),
+(53, 'AM', 'meta', 97000, 1),
+(54, 'AM', 'meta', 98000, 6),
+(55, 'AM', 'meta', 79000, 8),
+(56, 'AM', 'meta', 94000, 8),
+(57, 'AM', 'meta', 95000, 7),
+(58, 'AM', 'meta', 90000, 1),
+(59, 'AM', 'meta', 87000, 1),
+(60, 'AM', 'meta', 97000, 5),
+(61, 'AM', 'meta', 92000, 2),
+(62, 'AM', 'meta', 82000, 1),
+(63, 'volvo', 'xc70', 40000, 6),
+(64, 'volvo', 'xc70', 40000, 6),
+(65, 'volvo', 'xc70', 40000, 6);
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `pojazdy`
+--
+ALTER TABLE `pojazdy`
+  ADD CONSTRAINT `pojazdy_ibfk_1` FOREIGN KEY (`kolor`) REFERENCES `kolory` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
