@@ -95,7 +95,7 @@ if(!empty($_POST['marka']) && !empty($_POST['model']) && !empty($_POST['cena']) 
             echo "<td>" . $row->cena . "</td>";
             echo "<td>" . $row->nazwa . "</td>";
             echo "<td><a href='./delete.php?id={$row->id}'><button>usun</button></a></td>";
-            echo "<td><a href='./index.php?id={$row->id}'><button>show</button></a></td>";
+            echo "<td><a href='./update.php?id={$row->id}'><button>show</button></a></td>";
             echo "</tr>";
         }
     ?>
